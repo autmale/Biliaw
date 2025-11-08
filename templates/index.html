@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        
+        <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block bg-light sidebar collapse p-3">
+            <div class="position-sticky pt-3">
+                
+                <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                    <span>导入新视频</span>
+                </h6>
+                <form id="bv-form" class="p-3 border rounded bg-white">
+                    <div class="mb-2">
+                        <label for="bv-number" class="form-label small">BV/AV 号</label>
+                        <input type="text" class="form-control" id="bv-number" name="bv_number" placeholder="例如: BV1xx411c7Xj" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="partition-select-import" class="form-label small">选择分区</label>
+                        <select class="form-select" id="partition-select-import" name="partition" required>
+                            <option value="动画">动画</option>
+                            <option value="游戏">游戏</option>
+                            <option value="鬼畜">鬼畜</option>
+                            <option value="音乐">音乐</option>
+                            <option value="影视">影视</option>
+                            <option value="知识">知识</option>
+                            <option value="科技">科技</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">开始分析</button>
+                    <div id="form-feedback" class="form-text small mt-2"></div>
+                </form>
+
+                <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                    <span>数据总览</span>
+                </h6>
+                <ul class="nav flex-column nav-pills">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-chart-type="ip_map">
+                            IP 属地总览
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="top20_hot">
+                            评论热度 Top20
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="level_dist">
+                            用户等级分布
+                        </a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="sentiment_dist">
+                            情感倾向分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="gender_dist">
+                            用户性别分布
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="level_like_heatmap">
+                            等级与点赞热力图
+                        </a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="partition_ranking">
+                            分区点赞排名变化
+                        </a>
+                    <!-- 在侧边栏中添加新的复杂可视化选项 -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="user_radar">
+                            用户行为雷达图
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="spatio_temporal_heatmap">
+                            时空情感热力图
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="user_sankey">
+                            用户画像桑基图
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-chart-type="3d_scatter">
+                            用户行为散点图
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-9 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">《B站社群用户画像系统》</h1>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text">视频分区</span>
+                        <select class="form-select" id="partition-filter">
+                            <option value="不分类">不分类</option>
+                            <option value="动画">动画</option>
+                            <option value="游戏">游戏</option>
+                            <option value="鬼畜">鬼畜</option>
+                            <option value="音乐">音乐</option>
+                            <option value="影视">影视</option>
+                            <option value="知识">知识</option>
+                            <option value="科技">科技</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text">性别</span>
+                        <select class="form-select" id="gender-filter">
+                            <option value="不分类">不分类</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                            <option value="保密">保密</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text">等级</span>
+                        <select class="form-select" id="level-filter">
+                            <option value="不分类">不分类</option>
+                            <option value="LV1">LV1</option>
+                            <option value="LV2">LV2</option>
+                            <option value="LV3">LV3</option>
+                            <option value="LV4">LV4</option>
+                            <option value="LV5">LV5</option>
+                            <option value="LV6">LV6</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chart-container" style="width: 100%; height: 80vh; border: 1px solid #eee; border-radius: 8px;">
+                </div>
+
+        </main>
+    </div>
+</div>
+{% endblock %}

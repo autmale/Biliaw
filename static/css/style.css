@@ -1,0 +1,234 @@
+/* 全局样式 */
+:root {
+    --primary-blue: #1e88e5;
+    --gradient-start: #1976d2;
+    --gradient-end: #42a5f5;
+    --sidebar-bg: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --shadow-light: 0 4px 20px rgba(30, 136, 229, 0.15);
+    --shadow-medium: 0 8px 30px rgba(30, 136, 229, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* 侧边栏样式 */
+#sidebarMenu {
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    overflow-y: auto;
+    background: var(--sidebar-bg);
+    box-shadow: var(--shadow-medium);
+    border-radius: 0 20px 20px 0;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.sidebar-heading {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 表单样式 */
+#bv-form {
+    background: var(--card-bg);
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-light);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+#bv-form:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e3f2fd;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+    transform: translateY(-1px);
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+    background: linear-gradient(135deg, var(--gradient-end), var(--gradient-start));
+}
+
+/* 导航链接样式 */
+.nav-pills .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    margin: 0.25rem 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.nav-pills .nav-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transform: translateX(5px);
+}
+
+/* 主内容区样式 */
+main {
+    margin-left: 25%;
+    padding: 2rem;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 标题样式 */
+.h2 {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* 过滤器样式 */
+.input-group-text {
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    color: white;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    font-weight: 600;
+}
+
+#partition-filter, #gender-filter, #level-filter {
+    border-radius: 0 10px 10px 0;
+    border: 2px solid #e3f2fd;
+    transition: all 0.3s ease;
+}
+
+/* 图表容器样式 */
+#chart-container {
+    background: var(--card-bg);
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-medium);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+#chart-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(30, 136, 229, 0.25);
+}
+
+/* 表单反馈样式 */
+.form-text.text-success {
+    color: #4caf50 !important;
+    font-weight: 600;
+}
+
+.form-text.text-danger {
+    color: #f44336 !important;
+    font-weight: 600;
+}
+
+.form-text.text-info {
+    color: var(--primary-blue) !important;
+    font-weight: 600;
+}
+
+/* 滚动条样式 */
+#sidebarMenu::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebarMenu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#sidebarMenu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+#sidebarMenu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #sidebarMenu {
+        border-radius: 0;
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* 加载动画 */
+.echarts-loading {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 15px;
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
